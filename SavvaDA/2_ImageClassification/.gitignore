@@ -2,6 +2,6 @@
 /data/
 /results/
 /models/*
-!/models/final_resnet18_improved.joblib
+!/models/final_efficientnet_b0.joblib
 __pycache__/
 *.py[cod]

@@ -14,7 +14,7 @@ class BagOfWords:
     def __init__(
         self,
         vocab_size: int = 128,
-        ## число дескрипторов с каждого изображения
+        ## максимальное число дескрипторов с каждого изображения
         max_descriptors_per_image: int = 100,
         random_state: int = 42,
         clustering_method: str = "minibatch",
@@ -36,10 +36,12 @@ class BagOfWords:
         self.descriptor_size = None
 
     def fit_vocabulary(self, descriptors_list: list[np.ndarray]) -> None:
+        # передаём список массивов дескрипторов с каждой картинки
 
         rng = np.random.default_rng(self.random_state)
 
         selected_descriptors = []
+        # новый более короткий список массивов дескрипторов
 
         for descriptors in descriptors_list:
 
@@ -111,10 +113,12 @@ class BagOfWords:
         descriptors = descriptors.astype(np.float32, copy=False)
 
         visual_words = self.kmeans.predict(descriptors)
+        # каждый дескриптор - > индекс визуального слова
 
         histogram = np.bincount(visual_words, minlength=self.vocab_size).astype(
             np.float32
         )
+        # считает вхождения целых чисел от 0 до minlength - 1
 
         histogram /= histogram.sum()
 

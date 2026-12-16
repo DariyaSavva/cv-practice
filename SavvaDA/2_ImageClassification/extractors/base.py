@@ -47,6 +47,15 @@ class FeatureExtractor(ABC):
                 **kwargs
             )
 
+        # Извлечение признаков с помощью EfficientNet-B0
+        if method == "efficientnet_b0":
+
+            from .cnn import EfficientNetB0Extractor
+
+            return EfficientNetB0Extractor(
+                **kwargs
+            )
+
         raise ValueError(
             f"Unknown feature extraction method: {method}"
         )

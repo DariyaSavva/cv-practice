@@ -6,9 +6,6 @@ from .base import FeatureExtractor
 
 
 class ClassicalExtractor(FeatureExtractor):
-    """
-    Classical feature extraction using SIFT or KAZE.
-    """
 
     def __init__(
         self,
@@ -37,7 +34,7 @@ class ClassicalExtractor(FeatureExtractor):
 
             self.detector = cv2.KAZE_create(
                 extended=False,
-                upright=False
+                upright=False  // устойчивость к поворотам
             )
 
         else:
@@ -90,7 +87,7 @@ class ClassicalExtractor(FeatureExtractor):
         keypoints, descriptors = (
             self.detector.detectAndCompute(
                 gray,
-                None
+                None  # нет маски, так как мы хотим найти ключевые точки по всему изображению
             )
         )
 
@@ -141,5 +138,5 @@ class ClassicalExtractor(FeatureExtractor):
 
         return keypoints, descriptors.astype(
             np.float32,
-            copy=False
+            copy=False  # не копировать данные, если они уже в нужном формате
         )
